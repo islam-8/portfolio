@@ -2,7 +2,9 @@
 
 A working record of the systems I've built: embedded firmware, real-time signal processing, computer-vision/RF pipelines, and applied AI tooling — plus the courses and certifications behind them.
 
-Every project here was designed, implemented, and debugged end-to-end by me. The write-ups below describe **what each system does, how it's built, and what actually went wrong while building it** — no invented business metrics, no unverifiable ROI numbers. Where a number appears (a latency figure, a baud rate, a buffer size), it's a design parameter or a measurement taken during testing, not a marketing claim.
+The embedded projects below are my own work, and the graduation project (section 7) was a team effort. The write-ups describe **what each system does, how it is built, and what went wrong while building it**, with no invented business metrics. Where a number appears (a latency figure, a baud rate, a buffer size), it is a design parameter or a measurement taken during testing.
+
+My signal-processing, networking and radio work lives in separate repositories, listed next.
 
 ---
 
@@ -24,6 +26,19 @@ Every project here was designed, implemented, and debugged end-to-end by me. The
 
 ---
 
+## 🔗 Featured Repositories
+
+| Repository | What it is | Evidence |
+|---|---|---|
+| [graduation-project](https://github.com/islam-8/graduation-project) | Optical-primary counter-UAS system on a Raspberry Pi 5 | 0.888 mAP@50 (simulated), 139 ms HIL/SITL loop |
+| [fmcw-radar-rtl](https://github.com/islam-8/fmcw-radar-rtl) | Range-Doppler and CFAR chain in Verilog | Bit-exact vs a Python golden model, 81 tests |
+| [srpce](https://github.com/islam-8/srpce) | SR-MPLS path computation and TI-LFA planning | 1,000+ tests, independent oracles |
+| [pon-otdr-analyzer](https://github.com/islam-8/pon-otdr-analyzer) | GPON / FTTH fault localisation and audit | 100% recall on 3,042 synthetic events |
+| [phy-sim](https://github.com/islam-8/phy-sim) | QAM, polar, LDPC and massive-MIMO in NumPy | 95 tests, seeded reproducible figures |
+| [6g_digital_twin](https://github.com/islam-8/6g_digital_twin) | O-RAN slicing environment and PPO agent | Compared with four baselines on held-out episodes |
+
+---
+
 ## 🧭 Technical Snapshot
 
 | Domain | Tools / Concepts |
@@ -31,9 +46,9 @@ Every project here was designed, implemented, and debugged end-to-end by me. The
 | Embedded / Bare-metal | AVR-GCC, ATmega32 / ATmega32A / ATmega328P, ESP32, ESP8266, register-level programming (Timers, ADC, USART, PWM, ISRs) |
 | Real-time DSP | ADPCM, spectral subtraction, NLMS adaptive filtering, FFT/PSD estimation, Kalman filtering |
 | Networking | UDP/broadcast mesh, ESP-NOW, UART/Bluetooth SPP, LwIP |
-| Computer Vision / Edge AI | YOLO (v8/v10/v11), NCNN, INT8 quantization, NEON SIMD, real-time object tracking (SORT/Hungarian) |
+| Computer Vision / Edge AI | YOLOv8, INT8 quantization, Kalman-filter tracking, closed-loop PTZ camera control |
 | Applied AI / Automation | Gemini API (few-shot / CoT prompting), asyncio pipelines, multi-agent orchestration |
-| Security / Countermeasures | RF spectral analysis, RF countermeasure sweeping, OWASP ZAP, Nmap, Bandit, Semgrep, CVSS scoring |
+| Radio / Security | RF spectrum analysis, FMCW radar processing, OWASP ZAP, Nmap, Bandit, Semgrep, CVSS scoring |
 | Languages | C, C++, Python, Bash |
 | Simulation / Tooling | Proteus VSM, Docker, Redis, gRPC, Spectrum Analyzer |
 
@@ -150,20 +165,18 @@ Every project here was designed, implemented, and debugged end-to-end by me. The
 
 ### 7. Advanced System for Drone Detection, Tracking, and Neutralization
 
-**What it does:** A hardware-in-the-loop autonomous defense countermeasure system that detects rogue drones via camera frames, tracks them across frames, and — if the detection is confirmed with high confidence over multiple frames — triggers an RF countermeasure sweep across common drone control/GPS/video frequency bands based on RF spectral analysis. **This system was awarded 5th Place for Best Poster at the 43rd National Radio Science Conference (NRSC 2026) and achieved an A+ grade at Horus University.**
+**What it is:** The Horus University graduation project (team effort, grade **Distinction**): an optical-primary counter-UAS system that detects a drone in camera frames, tracks it and steers a PTZ camera to keep it centred. The project was supported by the ASRT *Bedayti* programme and the Innovators Support Fund. A related research poster on counter-UAS architectures won **5th place for Best Poster at NRSC 2026**, and the systematic review behind it is published in the Horus University Journal of Engineering.
 
-**Context:** Developed as a senior graduation capstone project at Horus University. The core engineering objective was exploring how far a real-time detect-and-track pipeline could be pushed on resource-constrained, edge-only hardware (no cloud dependencies, no dedicated GPU workstation), mapping out the exact limits of edge computing in defense applications.
+**How it works:**
+- Camera frames are analysed by an INT8-quantised YOLOv8 detector on a Raspberry Pi 5.
+- A Kalman filter smooths the track, and a proportional controller drives the PTZ camera.
+- A Flask / Socket.IO dashboard shows the live state, and Telegram alerts use cool-down timers (5, 15 and 30 s) to avoid message floods.
 
-**How it's built:**
-- A camera feeds 720p frames directly into a V4L2 DMA buffer to avoid unnecessary memory copies across the pipeline.
-- Frames are pre-processed with NEON SIMD intrinsics (handling resizing, color space conversion, and normalization) to keep the ingestion stage highly optimized.
-- Inference runs on a quantized (INT8) YOLOv8-nano model exported to NCNN, explicitly compiled and tuned to run efficiently across the Raspberry Pi 5’s CPU cores.
-- Detections are tracked frame-to-frame with a Kalman filter (using a constant-velocity model) combined with Intersection-over-Union (IoU) based matching (SORT-style), ensuring a track survives brief physical occlusions and targets drone profiles exclusively.
-- A small state machine (CLEAR → DETECTED → CONFIRMED → ENGAGE) requires consecutive high-confidence detections before escalating to countermeasure trigger, preventing single-frame false positives from activating the RF countermeasure sweep.
+**What was measured (software- and hardware-in-the-loop simulation):** 0.888 mAP@50 on simulated data, and a 139 ms end-to-end loop (42 ms acquisition, 31 ms inference, 66 ms tracking and actuation). Outdoor field trials are future work.
 
-**A real problem I hit:** Under sustained full-duplex operation and load, the standard Linux scheduler would occasionally preempt the inference thread to handle background OS tasks or interrupt work, causing sudden latency spikes of 15–20ms — which completely blew the pipeline's strict real-time timing budget. I diagnosed this behavior using `perf sched` and `ftrace`. The problem was resolved by isolating specific CPU cores exclusively for the inference thread using `isolcpus` and `irqaffinity`, and changing the thread scheduling policy to real-time (`SCHED_FIFO`) with maximum priority instead of relying on standard sleep/wake time-sharing scheduling. This architectural shift brought timing jitter down from ~20ms to a rock-solid sub-2ms window.
+**Code and write-up:** [github.com/islam-8/graduation-project](https://github.com/islam-8/graduation-project)
 
-**Stack:** `Raspberry Pi 5 (Debian-based Linux)` `YOLOv8-nano / NCNN` `INT8 quantization` `Kalman filtering` `Real-time Linux scheduling (SCHED_FIFO)` `RF Spectral Analysis & Countermeasures`
+**Stack:** `Raspberry Pi 5` `YOLOv8 (INT8)` `Kalman filtering` `Flask` `Socket.IO` `Telegram Bot API`
 
 ---
 
@@ -211,7 +224,7 @@ Organized by issuing platform. Dates are shown as recorded on the certificate ("
 | Certificate | Date |
 |---|---|
 | AWS Technical Essentials | Oct 02, 2025 |
-| AWS Certified Advanced Networking | Oct 10, 2025 |
+| AWS Advanced Networking (exam-preparation course) | Oct 10, 2025 |
 
 ### NVIDIA
 | Certificate | Focus Area |
@@ -254,13 +267,14 @@ Organized by issuing platform. Dates are shown as recorded on the certificate ("
 | Deep JavaScript v3 | — |
 | AI Agents v2 | — |
 
-### Mahara-Tech (ITI, 7 courses)
+### Mahara-Tech (ITI, 8 courses)
 | Course | Date |
 |---|---|
 | Computer Network Fundamentals | 03/10/25 |
 | Introduction to Network Security | 06/10/25 |
 | Introduction to Deep Learning | 23/01/26 |
 | Python Programming Basics | N/A |
+| Applications in Online Business | N/A |
 | Creating Declarative User Interfaces | 02/10/25 |
 | CMOS Fabrication Fundamentals | 08/10/25 |
 | Freelancing Basics | 31/10/25 |
@@ -276,14 +290,13 @@ Organized by issuing platform. Dates are shown as recorded on the certificate ("
 ### Other Platforms
 | Certificate | Issuer | Notes |
 |---|---|---|
-| Managing a Business | ITI (Mahara-Tech) | Business institute track |
+| Managing a Business | Santa Clara University (MOBI) | Business-skills course |
 | Introduction to Nephio (LFS179) | The Linux Foundation | Oct 07, 2025 |
 | Companies Establishment | EEIC | Entrepreneurship track |
-| HUE Certificate | ITI (Mahara-Tech) | — |
-| Islam Emad Ahmed — Certificate | HUE | — |
-| Artificial Intelligence for Business Professionals | HP LIFE Academy | — |
-| Neural Networks Certificate | WE | TensorFlow/Keras, supervised learning fundamentals |
-| Google — Certificate | ITI (Mahara-Tech) | Prompt engineering, LLM API integration, RAG, cloud AI services |
+| Certificate of Appreciation | Horus University (HUE) | — |
+| Rally Acceleration | Horus University (HUE) | — |
+| Artificial Intelligence, basic level | WE Innovate | AI fundamentals |
+| Build with AI, Masr Edition | Google | Attendance certificate, May 2026 |
 ---
 
 ## 📬 Contact
@@ -292,8 +305,16 @@ Open to discussing any of these projects in more depth — architecture decision
 
 Feel free to reach out directly:
 
-* **Email:** [islamemad811@gmail.com](mailto:islamemad811@gmail.com)
+* **Email:** [eesllm@icloud.com](mailto:eesllm@icloud.com)
 * **LinkedIn:** [linkedin.com/in/islam-ismail-18a88b381](https://www.linkedin.com/in/islam-ismail-18a88b381)
 * **GitHub:** [github.com/islam-8](https://github.com/islam-8)
 * **Phone:** +20 155 993 3466
 * **Location:** Mansoura, Dakahlia, Egypt
+
+---
+
+### Site checks
+
+`python tools/check_site.py` verifies that every local link, image and in-page anchor resolves and
+that all JSON-LD blocks parse. The same check runs on every push through GitHub Actions
+(`.github/workflows/site-check.yml`). The CV in `Islam_Emad_CV.pdf` is generated from `cv/cv.html`.
