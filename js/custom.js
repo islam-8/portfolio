@@ -320,11 +320,11 @@ var typingRoles = ["Electronics Engineer", "Communications Engineer", "Embedded 
         if (counterSection.length) {
             var oTop = counterSection.offset().top - window.innerHeight;
             if (counted == 0 && $(window).scrollTop() > oTop) {
-                $('.about-stat-number').each(function() {
+                $('.about-stat-number[data-target]').each(function() {
                     var $this = $(this),
                         countTo = $this.attr('data-target');
                     $({
-                        countNum: $this.text()
+                        countNum: 0
                     }).animate({
                             countNum: countTo
                         },

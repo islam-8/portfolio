@@ -1424,3 +1424,73 @@ html, body {
 }
 
 
+
+/* ============================================
+   Desktop hero: text on the left over a dark gradient, portrait stays visible on the right
+   ============================================ */
+@media (min-width: 992px) {
+    .section-home {
+        background-color: #0e1116 !important;
+        background-size: auto 100% !important;
+        background-position: right top !important;
+        background-repeat: no-repeat !important;
+    }
+    .section-home .overlay {
+        justify-content: flex-start !important;
+        text-align: left;
+    }
+    .overlay:after {
+        background: linear-gradient(90deg, #0e1116 0%, #0e1116 32%, rgba(14, 17, 22, 0.78) 50%, rgba(14, 17, 22, 0) 70%) !important;
+        opacity: 1 !important;
+    }
+    .section-home .overlay-wrap {
+        padding-left: 8vw !important;
+        max-width: 780px;
+    }
+    .section-home .overlay-wrap,
+    .section-home .overlay-wrap.section-head,
+    .section-home .hero-typing-line {
+        text-align: left !important;
+    }
+    .section-home .overlay span {
+        letter-spacing: 3px;
+    }
+    .section-home .hero-typing-line {
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+    .section-home .hero-cta-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        max-width: 560px;
+    }
+    .section-home .hero-cta-group .btn {
+        margin: 8px 12px 8px 0;
+    }
+}
+
+/* The decorative hairline under the hero title crossed the typed subtitle; drop it everywhere */
+.section-home .overlay-wrap h1:after {
+    display: none !important;
+}
+
+/* Hero: the typed subtitle and its cursor sit on one line, and the name never wraps on desktop */
+.section-home .hero-typing-text,
+.section-home .hero-typing-cursor {
+    display: inline !important;
+    width: auto !important;
+    -webkit-text-fill-color: currentColor;
+    background: none !important;
+    animation: none;
+}
+.section-home .hero-typing-cursor {
+    animation: blink 1s step-end infinite !important;
+    margin-left: 2px;
+}
+@media (min-width: 992px) {
+    .section-home .overlay h1 {
+        font-size: clamp(3.5rem, 10vh, 6.5rem);
+        white-space: nowrap;
+    }
+}

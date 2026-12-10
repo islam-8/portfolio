@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Islam Emad Ahmed Ismail - CV</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  :root { --ink: #1b2430; --muted: #5b6675; --accent: #0b5c8f; --rule: #d5dce5; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 9.4pt/1.42 "Fira Sans", "Carlito", Arial, sans-serif; color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  header { border-bottom: 2.2pt solid var(--accent); padding-bottom: 8pt; margin-bottom: 9pt; }
+  h1 { margin: 0; font-size: 21pt; font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; color: #0d2138; }
+  .role { margin: 1pt 0 5pt; font-size: 11pt; color: var(--accent); font-weight: 500; }
+  .contact { color: var(--muted); font-size: 8.8pt; }
+  .contact span + span::before { content: "\00b7"; margin: 0 6pt; color: #9aa6b5; }
+  h2 { margin: 11pt 0 4pt; font-size: 9.6pt; font-weight: 600; letter-spacing: 1.4pt; text-transform: uppercase;
+       color: #0d2138; border-bottom: .8pt solid var(--rule); padding-bottom: 2pt; }
+  p { margin: 0 0 4pt; }
+  .entry { margin: 0 0 6pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .title { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 8.8pt; white-space: nowrap; }
+  ul { margin: 2pt 0 0; padding-left: 12pt; }
+  li { margin: 0 0 1.6pt; padding-left: 1pt; }
+  li::marker { color: var(--accent); }
+  .skills { display: grid; grid-template-columns: 104pt 1fr; gap: 2.2pt 8pt; }
+  .skills dt { font-weight: 600; color: #0d2138; }
+  .skills dd { margin: 0; }
+  .note { color: var(--muted); font-size: 8.6pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Islam Emad Ahmed Ismail</h1>
+  <div class="role">Electronics &amp; Communications Engineer</div>
+  <div class="contact">
+    <span>Mansoura, Egypt</span><span>+20 155 993 3466</span><span><a href="mailto:eesllm@icloud.com">eesllm@icloud.com</a></span>
+  </div>
+  <div class="contact">
+    <span><a href="https://www.linkedin.com/in/islam-ismail-18a88b381">linkedin.com/in/islam-ismail-18a88b381</a></span><span><a href="https://github.com/islam-8">github.com/islam-8</a></span><span><a href="https://islam-8.github.io/portfolio/">islam-8.github.io/portfolio</a></span><span><a href="https://orcid.org/0009-0002-2829-4912">ORCID 0009-0002-2829-4912</a></span>
+  </div>
+</header>
+
+<h2 style="margin-top:0">Profile</h2>
+<p>Electronics and communications engineer (B.Sc., Horus University, 2026) working on signal processing, radio and network systems, FPGA and embedded design, and edge AI. My graduation project was awarded a Distinction and funded by the ASRT <em>Bedayti</em> programme and the Innovators Support Fund, and I co-authored a published systematic review of multi-spectral counter-UAS architectures. I check each design against a reference: a golden model for RTL, closed-form theory for the PHY, independent oracles for routing code.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="title">Horus University, Egypt &mdash; B.Sc. Electronics and Communications Engineering</span><span class="meta">2021 &ndash; 2026</span></div>
+  <p>Graduation project: <em>Advanced System for Drone Detection, Tracking, and Neutralization</em>, grade Distinction.</p>
+</div>
+
+<h2>Selected projects <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">(all on <a href="https://github.com/islam-8">github.com/islam-8</a>)</span></h2>
+<div class="entry">
+  <div class="row"><span class="title">Counter-UAS system, graduation project</span><span class="meta">2025 &ndash; 2026 &middot; <a href="https://github.com/islam-8/graduation-project">graduation-project</a></span></div>
+  <ul>
+    <li>Optical-primary architecture: PTZ camera, INT8-quantised YOLOv8 on a Raspberry Pi 5, Kalman-filter tracking, closed-loop camera control, Flask / Socket.IO dashboard with Telegram alerts.</li>
+    <li>Validated in software- and hardware-in-the-loop simulation: 0.888 mAP@50 on simulated data and a 139 ms end-to-end loop (42 ms acquisition, 31 ms inference, 66 ms tracking and actuation). Field trials are future work.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">FMCW radar processor in Verilog</span><span class="meta"><a href="https://github.com/islam-8/fmcw-radar-rtl">fmcw-radar-rtl</a></span></div>
+  <ul><li>Range-Doppler FFT and CFAR detection; bit-exact against a Python golden model; 81 regression tests, lint and synthesis checks.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">SRPCE: Segment Routing path computation and TI-LFA</span><span class="meta"><a href="https://github.com/islam-8/srpce">srpce</a></span></div>
+  <ul><li>SR-MPLS path computation and loop-free backup planning; more than 1,000 tests and independent oracles, 100 % line coverage.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">PON-OTDR Analyzer</span><span class="meta"><a href="https://github.com/islam-8/pon-otdr-analyzer">pon-otdr-analyzer</a></span></div>
+  <ul><li>Fault localisation and acceptance audit for GPON / FTTH links; 100 % recall on a reproducible benchmark of 3,042 synthetic events; 128 tests.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">5G/6G PHY simulator</span><span class="meta"><a href="https://github.com/islam-8/phy-sim">phy-sim</a></span></div>
+  <ul><li>Gray-mapped QAM, polar (successive cancellation) and LDPC (min-sum) coding, massive-MIMO precoding (MRT, ZF, RZF) in NumPy; BER results checked against theory; 95 tests.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">O-RAN network-slicing digital twin</span><span class="meta"><a href="https://github.com/islam-8/6g_digital_twin">6g_digital_twin</a></span></div>
+  <ul><li>Gymnasium environment with a 3GPP TR 38.901 UMa channel and eMBB / URLLC / mMTC slices; PPO agent compared with four scheduling baselines on 20 held-out episodes.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Embedded and firmware projects</span><span class="meta">2024 &ndash; 2025</span></div>
+  <ul><li>ESP32 walkie-talkie (ESP-NOW, spectral subtraction, NLMS), VoxLink ESP8266 mesh voice, dual-axis solar tracker and Bluetooth relay controller (ATmega32), asynchronous vulnerability-scanning pipeline in Python.</li></ul>
+</div>
+
+<h2>Research and recognition</h2>
+<ul>
+  <li>Co-author, <em>Bridging the Granularity Gap: A Systematic Review of Multi-Spectral C-UAS Architectures</em>, Horus University Journal of Engineering, 2026.</li>
+  <li>5th place, Best Poster, 43rd National Radio Science Conference (NRSC 2026).</li>
+  <li>Technical project participation, 6th International Conference on Communications in Air Defense, 2026.</li>
+  <li>ASRT <em>Bedayti</em> graduation-projects grant and Innovators Support Fund (ISF) sponsorship.</li>
+  <li>IEEEXtreme 20.0 participant; IEEE Student Member (through December 2027).</li>
+</ul>
+
+<h2>Technical skills</h2>
+<dl class="skills">
+  <dt>Languages</dt><dd>C, C++, Python, Bash, Verilog, VHDL</dd>
+  <dt>Hardware</dt><dd>AVR (ATmega32 / 32A / 328P), ESP32, ESP8266, STM32, Raspberry Pi 5; Proteus, Keil, STM32CubeMX</dd>
+  <dt>Signal processing</dt><dd>FFT / PSD, CFAR, Kalman filtering, NLMS, spectral subtraction, fixed-point design</dd>
+  <dt>Communications</dt><dd>Polar and LDPC coding, MIMO precoding, 3GPP TR 38.901 channel models, FMCW radar</dd>
+  <dt>Networks</dt><dd>Segment Routing, IS-IS, FRRouting, containerlab, GPON / OTDR, Wireshark</dd>
+  <dt>ML and edge AI</dt><dd>YOLOv8 with INT8 quantisation, PyTorch, Gymnasium, Stable-Baselines3, Gemini API</dd>
+  <dt>Engineering tools</dt><dd>Git and GitHub Actions, Docker, pytest, Icarus Verilog, Verilator, Yosys</dd>
+</dl>
+
+<h2>Training and certificates</h2>
+<ul>
+  <li>AWS Skill Builder: Technical Essentials; Advanced Networking exam preparation (October 2025).</li>
+  <li>NVIDIA: Ansible Essentials for Network Engineers, NVIDIA License System, Cumulus Linux Administration, From Basics to GenAI Practice.</li>
+  <li>The Linux Foundation: Introduction to Nephio (LFS179), October 2025.</li>
+  <li>Frontend Masters: 28 courses (backend system design, DevOps, AI engineering, Go).</li>
+  <li>Mahara-Tech (ITI): 8 courses on networks, security, deep learning and CMOS fabrication, October 2025 &ndash; January 2026.</li>
+  <li>WE Innovate: Artificial Intelligence, basic level; The Open University (OpenLearn): 4 courses; Google: Build with AI, Masr Edition (attended, May 2026).</li>
+</ul>
+</body>
+</html>

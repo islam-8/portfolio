@@ -1167,7 +1167,7 @@ a {
     -o-transform: rotate3d(0, 1, 0, 180deg);
     transform: rotate3d(0, 1, 0, 180deg);
     z-index: 1;
-    background: #2b9131;
+    background: #0f3a5c;
     -webkit-transform-style: inherit;
     -moz-transform-style: inherit;
     -ms-transform-style: inherit;
@@ -1200,39 +1200,39 @@ a {
 }
 
 .services-list-1 {
-    background-image: url("../images/aicc.png");
+    background-image: linear-gradient(135deg, #0b2239 0%, #12385c 100%);
 }
 
 .services-list-2 {
-    background-image: url("../images/ARCH.jpg");
+    background-image: linear-gradient(135deg, #0d2a33 0%, #14505c 100%);
 }
 
 .services-list-3 {
-    background-image: url("../images/backend.jpg");
+    background-image: linear-gradient(135deg, #1a2340 0%, #2b3a73 100%);
 }
 
 .services-list-4 {
-    background-image: url("../images/devops.jpg");
+    background-image: linear-gradient(135deg, #10283a 0%, #1c4d6b 100%);
 }
 
 .services-list-5 {
-    background-image: url("../images/cp.jpg");
+    background-image: linear-gradient(135deg, #0f2c2c 0%, #1c5a55 100%);
 }
 
 .services-list-6 {
-    background-image: url("../images/research.jpg");
+    background-image: linear-gradient(135deg, #1b2433 0%, #334866 100%);
 }
 
 .services-list-7 {
-    background-image: url("../images/GCCD-Original.jpeg");
+    background-image: linear-gradient(135deg, #14263a 0%, #21507a 100%);
 }
 
 .services-list-8 {
-    background-image: url("../images/speaking.jpg");
+    background-image: linear-gradient(135deg, #1d2536 0%, #3a4a70 100%);
 }
 
 .services-list-9 {
-    background-image: url("../images/chess.jpg");
+    background-image: linear-gradient(135deg, #0f2433 0%, #1d5469 100%);
 }
 
 
@@ -1817,4 +1817,62 @@ h4.media-heading {
     .list-items-container .list-item {
         width: 100%;
     }
+}
+
+
+/* ----------------------------------------------
+* Featured repositories
+/* ---------------------------------------------- */
+.repo-card {
+    display: block;
+    height: 100%;
+    text-align: left;
+    color: inherit;
+    text-decoration: none !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.repo-card:hover {
+    transform: translateY(-4px);
+    border-color: #039BE5;
+    box-shadow: 0 10px 28px rgba(3, 155, 229, .15);
+}
+
+.repo-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.repo-card-head i {
+    font-size: 1.35rem;
+    color: #039BE5;
+}
+
+.repo-card-head h6 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #fff;
+}
+
+.repo-card p {
+    margin: 0 0 12px;
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .72);
+}
+
+.repo-card-evidence {
+    display: block;
+    margin-bottom: 14px;
+    font-size: .8rem;
+    color: #7fb8dc;
+}
+
+.repo-card-link {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #039BE5;
 }
