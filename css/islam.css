@@ -1200,39 +1200,39 @@ a {
 }
 
 .services-list-1 {
-    background-image: linear-gradient(135deg, #0b2239 0%, #12385c 100%);
+    background-image: url("../images/aicc.png");
 }
 
 .services-list-2 {
-    background-image: linear-gradient(135deg, #0d2a33 0%, #14505c 100%);
+    background-image: url("../images/ARCH.jpg");
 }
 
 .services-list-3 {
-    background-image: linear-gradient(135deg, #1a2340 0%, #2b3a73 100%);
+    background-image: url("../images/backend.jpg");
 }
 
 .services-list-4 {
-    background-image: linear-gradient(135deg, #10283a 0%, #1c4d6b 100%);
+    background-image: url("../images/devops.jpg");
 }
 
 .services-list-5 {
-    background-image: linear-gradient(135deg, #0f2c2c 0%, #1c5a55 100%);
+    background-image: url("../images/cp.jpg");
 }
 
 .services-list-6 {
-    background-image: linear-gradient(135deg, #1b2433 0%, #334866 100%);
+    background-image: url("../images/research.jpg");
 }
 
 .services-list-7 {
-    background-image: linear-gradient(135deg, #14263a 0%, #21507a 100%);
+    background-image: url("../images/GCCD-Original.jpeg");
 }
 
 .services-list-8 {
-    background-image: linear-gradient(135deg, #1d2536 0%, #3a4a70 100%);
+    background-image: url("../images/speaking.jpg");
 }
 
 .services-list-9 {
-    background-image: linear-gradient(135deg, #0f2433 0%, #1d5469 100%);
+    background-image: url("../images/chess.jpg");
 }
 
 
